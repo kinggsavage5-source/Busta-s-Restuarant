@@ -1,0 +1,867 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Busta's Fast Food</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<script>
+(function(){
+    const phone = '27727325528';
+    const cart = [];
+
+    const cartBtn = document.getElementById('cartBtn');
+    const cartCount = document.getElementById('cartCount');
+
+    function updateCartCount(){
+        cartCount.textContent = cart.length;
+    }
+
+    function addToCart(item){
+        cart.push(item);
+        updateCartCount();
+        alert(item + " added to cart!");
+    }
+
+    // Override existing Order buttons behavior
+    document.querySelectorAll('.btn-order').forEach(btn=>{
+        btn.addEventListener('click', function(e){
+            e.preventDefault();
+
+            const itemName = this.closest('.card-content')?.querySelector('h4')?.textContent ||
+                             this.closest('.special')?.querySelector('h3')?.textContent ||
+                             'Item';
+
+            addToCart(itemName);
+        });
+    });
+
+    // Cart button checkout
+    cartBtn.addEventListener('click', function(){
+        if(cart.length === 0){
+            alert("Your cart is empty!");
+            return;
+        }
+
+        let message = "Hi, I'd like to order:%0A";
+        cart.forEach((item, i)=>{
+            message += (i+1) + ". " + item + "%0A";
+        });
+
+        const url = `https://wa.me/${phone}?text=${message}`;
+        window.open(url, '_blank');
+    });
+
+})();
+</script>
+
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <h1 class="logo">Busta's</h1>
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="#menu">Menu</a>
+                <a href="#specials">Specials</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <button class="hamburger" aria-label="Toggle menu" id="hamburgerBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <button class="theme-toggle" aria-label="Toggle dark mode" id="themeToggle" title="Toggle dark mode">🌙</button>
+            <button class="order-btn" id="cartBtn">🛒 Cart (<span id="cartCount">0</span>)</button>
+
+        </div>
+    </header>
+
+    <!-- Mobile sidebar menu -->
+<div class="menu-filters">
+    <button class="filter-btn active" data-category="all">All</button>
+    <button class="filter-btn" data-category="burger">Burgers</button>
+    <button class="filter-btn" data-category="pizza">Pizza</button>
+    <button class="filter-btn" data-category="gatsby">Gatsby</button>
+    <button class="filter-btn" data-category="drinks">Drinks</button>
+    <button class="filter-btn" data-category="special">Specials</button>
+</div>
+
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+        <a href="#menu" class="mobile-nav-link">Menu</a>
+        <a href="#specials" class="mobile-nav-link">Specials</a>
+        <a href="#about" class="mobile-nav-link">About</a>
+        <a href="#contact" class="mobile-nav-link">Contact</a>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-slideshow" aria-hidden="true">
+            <div class="slide" id="slideA"></div>
+            <div class="slide" id="slideB"></div>
+        </div>
+        <div class="container hero-content">
+            <h2>Fast, Fresh & Filling</h2>
+            <p>Gatsby sandwiches, pizzas, burgers and more — made to order.</p>
+            <a class="cta" href="#menu">See Menu <span class="cta-arrow" aria-hidden="true">→</span></a>
+        </div>
+    </section>
+
+    <main>
+        <div class="menu-search-container">
+    <input 
+        type="text" 
+        id="menuSearch" 
+        placeholder="Search for food... 🍔🍕" 
+        class="menu-search-input"
+    >
+</div>
+
+        <section id="menu" class="menu reveal">
+            <div class="container">
+                <h2>Menu</h2>
+                <div class="categories">
+                <article class="category">
+                    <h3>Pizzas</h3>
+                    <div class="cards">
+                        <div class="card">
+                            <div class="card-media">
+                                <img src="images/pngtree-authentic-italian-pizza-with-cheese-and-fresh-vegetable-toppings-png-image_14714611.png" alt="Margherita pizza">
+                            </div>
+                            <div class="card-content">
+                                <h4>Margherita</h4>
+                                <div class="rating" data-rating="4.8">★★★★★</div>
+                                <p>Tomato, mozzarella & basil — classic and simple.</p>
+                                <button class="btn-order">Order</button>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-media">
+                                <img src="images/Pepperoni-pizza.jpg" alt="Pepperoni pizza">
+                            </div>
+                            <div class="card-content">
+                                <h4>Pepperoni</h4>
+                                <div class="rating" data-rating="4.9">★★★★★</div>
+                                <p>Loaded with pepperoni and plenty of cheese.</p>
+                                <button class="btn-order">Order</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="category">
+                    <h3>Burgers</h3>
+                    <div class="card" data-category="burger">
+
+                        <div class="card">
+                            <div class="card-media">
+                                <img src="images/beef burgers.jpg" alt="Classic Beef burger">
+                            </div>
+                            <div class="card-content">
+                                <h4>Classic Beef</h4>
+                                <div class="rating" data-rating="4.7">★★★★★</div>
+                                <p>100% beef patty, lettuce, tomato and secret sauce.</p>
+                                <button class="btn-order">Order</button>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-media">
+                                <img src="images/chicken-burgers-5-of-14.jpg" alt="Chicken burger">
+                            </div>
+                            <div class="card-content">
+                                <h4>Chicken Burger</h4>
+                                <div class="rating" data-rating="4.6">★★★★★</div>
+                                <p>Grilled chicken patty with lettuce and mayo.</p>
+                                <button class="btn-order">Order</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="category">
+                    <h3>Gatsby</h3>
+                    <div class="cards">
+                        <div class="card">
+                            <div class="card-media">
+                                <img src="images/chicken gaatsby.jpg" alt="Chicken Gatsby">
+                            </div>
+                            <div class="card-content">
+                                <h4>Chicken Gatsby</h4>
+                                <div class="rating" data-rating="4.8">★★★★★</div>
+                                <p>Long roll loaded with fried chicken, chips and sauce.</p>
+                                <button class="btn-order">Order</button>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-media">
+                                <img src="images/steak gatsby.jpg" alt="Steak Gatsby">
+                            </div>
+                            <div class="card-content">
+                                <h4>Steak Gatsby</h4>
+                                <div class="rating" data-rating="4.9">★★★★★</div>
+                                <p>Sliced steak, chips, salad and peri-peri mayo.</p>
+                                <button class="btn-order">Order</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="category">
+                    <h3>Sandwiches</h3>
+                    <div class="cards">
+                        <div class="card">
+                            <div class="card-media">
+                                <img src="images/dagwood.jpg" alt="Dagwood sandwich">
+                            </div>
+                            <div class="card-content">
+                                <h4>Dagwood</h4>
+                                <div class="rating" data-rating="4.7">★★★★★</div>
+                                <p>Hearty long sandwich stacked with meats, cheese, salad and sauces.</p>
+                                <button class="btn-order">Order</button>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-media">
+                                <img src="images/chicken-mayo-sandwich-grill.jpg" alt="Chicken Mayo sandwich">
+                            </div>
+                            <div class="card-content">
+                                <h4>Chicken Mayo</h4>
+                                <div class="rating" data-rating="4.5">★★★★★</div>
+                                <p>Classic chicken mayo filling with fresh lettuce on a soft roll.</p>
+                                <button class="btn-order">Order</button>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-media">
+                                <img src="images/steak cheese sandwich.jpg" alt="Steak & Cheese sandwich">
+                            </div>
+                            <div class="card-content">
+                                <h4>Steak & Cheese</h4>
+                                <div class="rating" data-rating="4.8">★★★★★</div>
+                                <p>Sliced steak, melted cheese and sautéed onions in a toasted roll.</p>
+                                <button class="btn-order">Order</button>
+                            </div>
+                        </div>
+                        </div>
+                    </article>
+
+                <article class="category">
+                    <h3>Drinks</h3>
+                        <div class="cards">
+                            <div class="card">
+                                <div class="card-media">
+                                    <img src="images/coca-cola-original-330ml.webp" alt="Cold Drinks">
+                                </div>
+                                <div class="card-content">
+                                    <h4>Cold Drinks (Can)</h4>
+                                    <div class="rating" data-rating="4.4">★★★★★</div>
+                                    <p>Chilled sodas and coolers — ask for flavours available.</p>
+                                    <button class="btn-order">Order</button>
+                                </div>
+                            </div>
+
+                            <div class="card">
+                                <div class="card-media">
+                                    <img src="images/Krush Juice.png" alt="Fresh Juice">
+                                </div>
+                                <div class="card-content">
+                                    <h4>Fresh Juices</h4>
+                                    <div class="rating" data-rating="4.6">★★★★★</div>
+                                    <p>Orange, apple and mixed fruit — made fresh.</p>
+                                    <button class="btn-order">Order</button>
+                                </div>
+                            </div>
+
+                            <div class="card">
+                                <div class="card-media">
+                                    <img src="images/flavoured water.png" alt="Bottled Water">
+                                </div>
+                                <div class="card-content">
+                                    <h4>Bottled Water</h4>
+                                    <div class="rating" data-rating="4.3">★★★★★</div>
+                                    <p>Still or sparkling bottled water.</p>
+                                    <button class="btn-order">Order</button>
+                                </div>
+                            </div>
+
+                            <div class="card">
+                                <div class="card-media">
+                                    <img src="images/images.png" alt="Energy Drink">
+                                </div>
+                                <div class="card-content">
+                                    <h4>Energy Drinks</h4>
+                                    <div class="rating" data-rating="4.5">★★★★★</div>
+                                    <p>Selection of energy drinks to keep you going.</p>
+                                    <button class="btn-order">Order</button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="specials" class="specials container reveal">
+            <h2>Specials</h2>
+            <div class="special-grid">
+                <div class="special">
+                    <h3>Family Deal</h3>
+                    <p>2 large pizzas + 4 sides — save 20%.</p>
+                    <button class="btn-order">Order Deal</button>
+                </div>
+                <div class="special">
+                    <h3>Gatsby Combo</h3>
+                    <p>Any Gatsby + drink + fries.</p>
+                    <button class="btn-order">Order Combo</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about container reveal">
+            <div class="about-box">
+                <h2>About Busta's</h2>
+                <div class="about-content">
+                    <p class="lead">Local fast-food destination serving Gatsby's, hearty sandwiches, pizzas and burgers prepared fresh daily.</p>
+                    <p>BustA's Food Hub in Paarl was founded and is run by the husband-and-wife team of <strong>Abdul Manaan</strong> and <strong>Shabnum Gaffoor</strong>, who originally started the business in Wellington before moving it to its current location in Paarl's busy town center on Lady Grey Street, as noted on Hungry For Halaal.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact container reveal">
+            <h2>Contact & Opening Hours</h2>
+            <p>Phone: <a href="tel:+27727325528">072 732 5528</a> —<a href="https://wa.me/27727325528" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <img src="images/pngtree-whatsapp-icon-png-image_6315990.png" alt="WhatsApp" style="width:40px;height:40px;cursor:pointer;">
+</a>
+</p>
+            <p>Open daily 10:00 — 23:00</p>
+            <div class="social-links">
+               <div class="social-icons">
+    <!-- Facebook -->
+    <a href="https://share.google/15tG7A9oE3A2sO9Pj" target="_blank" rel="noopener" aria-label="Facebook" class="social-link">
+        <img src="images/Facebook_Logo_2023.png" alt="Facebook" width="36" height="36">
+    </a>
+
+    <!-- WhatsApp -->
+    <a href="https://wa.me/27727325528" target="_blank" rel="noopener" aria-label="WhatsApp" class="social-link">
+        <img src="images/pngtree-whatsapp-icon-png-image_6315990.png" alt="WhatsApp" width="36" height="36">
+    </a>
+
+    <!-- Instagram -->
+    <a href="https://share.google/2xhRSw8wBweO84bNE" target="_blank" rel="noopener" aria-label="Instagram" class="social-link">
+        <img src="images/Instagram-Icon.png" alt="Instagram" width="36" height="36">
+    </a>
+
+    <!-- Email -->
+    <a href="mailto:catering@bustaspaarl.co.za" aria-label="Email" class="social-link">
+        <span style="font-size: 24px;">📧</span>
+    </a>
+
+    <!-- Copy email -->
+    <button id="copyEmailBtn" aria-label="Copy email address" class="social-link email-copy" title="Copy email to clipboard">📋</button>
+</div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="location" class="location container reveal">
+            <h2>Find Us</h2>
+            <p>Visit Busta's in Paarl — we're conveniently located and ready to serve you.</p>
+            <div class="map-wrapper">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3603.2799999999997!2d18.9644!3d-33.7408!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1dcc4d2d2d2d2d2d%3A0x2d2d2d2d2d2d2d2d!2s128%20Lady%20Grey%20St%2C%20Lemoenkloof%2C%20Paarl%2C%207646!5e0!3m2!1sen!2sza!4v1610000000000" 
+                    width="100%" 
+                    height="400" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+            <p><strong>Address:</strong> 128 Lady Grey Street, Lemoenkloof, Paarl, 7646</p>
+        </section>
+    </main>
+
+    <!-- Cart Panel -->
+    <div id="cartOverlay" class="cart-overlay"></div>
+    <div id="cartPanel" class="cart-panel">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button id="closeCart" aria-label="Close cart">✕</button>
+        </div>
+        <div id="cartItems" class="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <strong>Total:</strong>
+                <span id="cartTotal">R0.00</span>
+            </div>
+            <button id="checkoutBtn" class="checkout-btn">🛒 Checkout via WhatsApp</button>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2026 Busta's</p>
+        </div>
+    </footer>
+
+    <script>
+        // Slideshow using images from the local images/ folder
+        (function(){
+            const images = [
+                'images/Hamburger-and-french-fries-paper-box.webp',
+                'images/pngtree-authentic-italian-pizza-with-cheese-and-fresh-vegetable-toppings-png-image_14714611.png',
+                'images/Yusras-Kitchen-Gatsby-Best-Places-to-Get-A-Gatsby-in-Cape-Town-1x5-.jpg',
+                'images/small slap.webp'
+            ];
+
+            // Preload images
+            const preloaded = [];
+            images.forEach(src => { const i = new Image(); i.src = src; preloaded.push(i); });
+
+            const slideA = document.getElementById('slideA');
+            const slideB = document.getElementById('slideB');
+            let current = 0; // index in images
+            let showingA = true;
+
+            function setBackground(el, src){
+                el.style.backgroundImage = `url('${src}')`;
+            }
+
+            // initialize
+            setBackground(slideA, images[0]);
+            slideA.classList.add('show');
+            if(images.length>1) setBackground(slideB, images[1]);
+            current = 1;
+
+            // choose slideshow interval based on viewport (shorter on small screens)
+            const slideInterval = window.innerWidth <= 520 ? 4000 : 5000;
+
+            // cycle every interval
+            setInterval(() => {
+                const nextIndex = (current + 1) % images.length;
+                const incoming = showingA ? slideB : slideA;
+                const outgoing = showingA ? slideA : slideB;
+                setBackground(incoming, images[nextIndex]);
+                incoming.classList.add('show');
+                outgoing.classList.remove('show');
+                showingA = !showingA;
+                current = nextIndex;
+            }, slideInterval);
+        })();
+    </script>
+
+    <script>
+        // Order button functionality (opens WhatsApp)
+        document.querySelectorAll('.btn-order').forEach(btn => {
+            btn.addEventListener('click', function(e){
+                e.preventDefault();
+                const itemName = this.closest('.card-content')?.querySelector('h4')?.textContent || 
+                                 this.closest('.special')?.querySelector('h3')?.textContent ||
+                                 'Item';
+
+                // Use provided number (country code + number, no plus sign for wa.me/api URLs)
+                const phone = '27727325528'; // 27 = South Africa country code
+                const message = `Hi! I'd like to order: ${itemName}`;
+
+                // Preferred URL (works on mobile & desktop): api.whatsapp.com/send
+                const apiUrl = `https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(message)}`;
+                // wa.me short link also supported: https://wa.me/<number>?text=...
+                const waMeUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+
+                // Try opening wa.me first, then fall back to api.whatsapp.com, with graceful handling
+                let opened = false;
+                try {
+                    const newWindow = window.open(waMeUrl, '_blank');
+                    if (newWindow) {
+                        opened = true;
+                    }
+                } catch (err) {
+                    opened = false;
+                }
+
+                if (!opened) {
+                    // fallback: navigate current tab to API URL (works even if popup blocked)
+                    window.location.href = apiUrl;
+                }
+            });
+        });
+    </script>
+
+    <!-- Payment modal and pay-button script -->
+    <div id="paymentModal" class="modal-backdrop" style="display:none;">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="paymentTitle">
+            <button class="modal-close" aria-label="Close" onclick="closePaymentModal()">✕</button>
+            <h3 id="paymentTitle">Pay Online</h3>
+            <div class="modal-body">
+                <p id="payItem">Item: —</p>
+                <div class="actions">
+                    <button id="cardPayBtn" class="btn-pay">Pay with Card (Demo)</button>
+                    <button id="copyBankBtn" class="btn-pay">Copy Bank Details</button>
+                    <a id="openWhatsBtn" class="btn-pay" href="#">Confirm via WhatsApp</a>
+                </div>
+                <div class="small">You can use the card option to redirect to an external payment gateway (demo). Use bank transfer to pay directly to Busta's — copy the details below and use your banking app to complete the transfer.</div>
+                <div class="bank-details" id="bankDetails" style="margin-top:12px">Bank: Example Bank<br>Account name: Busta's Food Hub<br>Account no: 1234567890<br>Branch code: 000000<br>Reference: YourName/OrderItem</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add Pay button to each card dynamically and wire up modal
+        (function(){
+            const phone = '27727325528'; // WhatsApp number used also for payment confirmations
+
+            function openPaymentModal(item){
+                document.getElementById('payItem').textContent = 'Item: ' + item;
+                // card payment demo URL (replace with real provider if available)
+                const cardUrl = 'https://example.com/pay?item=' + encodeURIComponent(item);
+                document.getElementById('cardPayBtn').onclick = ()=> window.open(cardUrl, '_blank');
+                document.getElementById('openWhatsBtn').href = 'https://wa.me/' + phone + '?text=' + encodeURIComponent('Hi, I paid for: ' + item);
+                document.getElementById('paymentModal').style.display = 'flex';
+            }
+
+            window.closePaymentModal = function(){
+                document.getElementById('paymentModal').style.display = 'none';
+            }
+
+            document.getElementById('copyBankBtn').addEventListener('click', function(){
+                const text = document.getElementById('bankDetails').innerText;
+                navigator.clipboard?.writeText(text).then(()=>{
+                    alert('Bank details copied to clipboard. Use them in your banking app to pay.');
+                }, ()=>{
+                    alert('Copy failed — please copy the bank details manually: ' + text);
+                });
+            });
+
+            // create Pay buttons next to all .btn-order inside .card-content
+            document.querySelectorAll('.card-content').forEach(content=>{
+                const payBtn = document.createElement('button');
+                payBtn.className = 'btn-pay';
+                payBtn.type = 'button';
+                payBtn.textContent = 'Pay';
+                payBtn.addEventListener('click', function(){
+                    const item = content.querySelector('h4')?.textContent || 'Item';
+                    openPaymentModal(item);
+                });
+                // append after order button (if present)
+                const orderBtn = content.querySelector('.btn-order');
+                if(orderBtn && orderBtn.parentNode){
+                    orderBtn.parentNode.appendChild(payBtn);
+                } else {
+                    content.appendChild(payBtn);
+                }
+            });
+        })();
+    </script>
+    <script>
+        // Trigger nav entrance animation and add scroll reveal for sections
+        document.addEventListener('DOMContentLoaded', function(){
+            // animate nav links
+            const nav = document.querySelector('.main-nav');
+            if(nav){
+                // small timeout so animation feels natural after load
+                setTimeout(()=> nav.classList.add('animated'), 120);
+            }
+
+            // reveal on scroll
+            const observer = new IntersectionObserver((entries)=>{
+                entries.forEach(entry=>{
+                    if(entry.isIntersecting){
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },{threshold:0.15});
+
+            document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+        });
+    </script>
+    <script>
+        // Animate main background to black on load for a smooth transition
+        (function(){
+            document.addEventListener('DOMContentLoaded', function(){
+                const main = document.querySelector('main');
+                if(!main) return;
+                // Ensure transition visible: start without class, then add after small timeout
+                setTimeout(()=> main.classList.add('bg-dark'), 120);
+            });
+        })();
+    </script>
+    <script>
+        // Copy email to clipboard functionality
+        (function(){
+            const copyBtn = document.getElementById('copyEmailBtn');
+            if(!copyBtn) return;
+            
+            copyBtn.addEventListener('click', function(e){
+                e.preventDefault();
+                const email = 'catering@bustaspaarl.co.za';
+                
+                navigator.clipboard?.writeText(email).then(()=>{
+                    // Show success state
+                    copyBtn.classList.add('copied');
+                    copyBtn.textContent = '✓';
+                    
+                    // Reset after 2 seconds
+                    setTimeout(()=>{
+                        copyBtn.classList.remove('copied');
+                        copyBtn.textContent = '📋';
+                    }, 2000);
+                }, ()=>{
+                    alert('Could not copy email. Please try again or copy manually: ' + email);
+                });
+            });
+        })();
+    </script>
+    <script>
+        // Dark mode toggle functionality
+        (function(){
+            const themeToggle = document.getElementById('themeToggle');
+            const html = document.documentElement;
+            const STORAGE_KEY = 'bustasTheme';
+
+            // Check for saved theme preference or default to light mode
+            function initializeTheme(){
+                const savedTheme = localStorage.getItem(STORAGE_KEY);
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                
+                if(savedTheme){
+                    const isDark = savedTheme === 'dark';
+                    if(isDark) document.body.classList.add('dark-mode');
+                    updateToggleButton(isDark);
+                } else if(prefersDark){
+                    document.body.classList.add('dark-mode');
+                    updateToggleButton(true);
+                }
+            }
+
+            function updateToggleButton(isDark){
+                themeToggle.textContent = isDark ? '☀️' : '🌙';
+            }
+
+            themeToggle.addEventListener('click', function(){
+                const isDark = document.body.classList.toggle('dark-mode');
+                updateToggleButton(isDark);
+                localStorage.setItem(STORAGE_KEY, isDark ? 'dark' : 'light');
+            });
+
+            // Initialize theme on page load
+            initializeTheme();
+        })();
+    </script>
+
+    <script>
+        // Mobile hamburger menu functionality
+        (function(){
+            const hamburger = document.getElementById('hamburgerBtn');
+            const mobileNav = document.getElementById('mobileNav');
+            if(!hamburger || !mobileNav) return;
+            
+            hamburger.addEventListener('click', function(){
+                hamburger.classList.toggle('active');
+                mobileNav.classList.toggle('active');
+            });
+            
+            // Close menu when a link is clicked
+            document.querySelectorAll('.mobile-nav-link').forEach(link=>{
+                link.addEventListener('click', function(){
+                    hamburger.classList.remove('active');
+                    mobileNav.classList.remove('active');
+                });
+            });
+        })();
+    </script>
+    <script>
+(function(){
+    const phone = '27727325528';
+
+    const cart = [];
+
+    const cartBtn = document.getElementById('cartBtn');
+    const cartCount = document.getElementById('cartCount');
+    const cartPanel = document.getElementById('cartPanel');
+    const cartOverlay = document.getElementById('cartOverlay');
+    const closeCart = document.getElementById('closeCart');
+    const cartItemsEl = document.getElementById('cartItems');
+    const cartTotalEl = document.getElementById('cartTotal');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+
+    function openCart(){
+        cartPanel.classList.add('active');
+        cartOverlay.classList.add('active');
+    }
+
+    function closeCartPanel(){
+        cartPanel.classList.remove('active');
+        cartOverlay.classList.remove('active');
+    }
+
+    cartBtn.addEventListener('click', openCart);
+    closeCart.addEventListener('click', closeCartPanel);
+    cartOverlay.addEventListener('click', closeCartPanel);
+
+    function updateCartCount(){
+        let totalQty = 0;
+        cart.forEach(i => totalQty += i.qty);
+        cartCount.textContent = totalQty;
+    }
+
+    function renderCart(){
+        cartItemsEl.innerHTML = '';
+        let total = 0;
+
+        cart.forEach((item, index)=>{
+            total += item.price * item.qty;
+
+            const div = document.createElement('div');
+            div.className = 'cart-item';
+
+            div.innerHTML = `
+                <div>
+                    <div class="cart-item-title">${item.name}</div>
+                    <div style="font-size: 12px; color: #aaa;">R${item.price.toFixed(2)}</div>
+                </div>
+                <div class="cart-controls">
+                    <button class="minus" title="Decrease quantity">−</button>
+                    <span>${item.qty}</span>
+                    <button class="plus" title="Increase quantity">+</button>
+                    <button class="cart-remove" title="Remove item">✕</button>
+                </div>
+            `;
+
+            div.querySelector('.plus').onclick = ()=>{
+                item.qty++;
+                renderCart();
+                updateCartCount();
+            };
+
+            div.querySelector('.minus').onclick = ()=>{
+                item.qty--;
+                if(item.qty <= 0){
+                    cart.splice(index,1);
+                }
+                renderCart();
+                updateCartCount();
+            };
+
+            div.querySelector('.cart-remove').onclick = ()=>{
+                cart.splice(index,1);
+                renderCart();
+                updateCartCount();
+            };
+
+            cartItemsEl.appendChild(div);
+        });
+
+        cartTotalEl.textContent = 'R' + total.toFixed(2);
+    }
+
+    function addToCart(name, price){
+        const existing = cart.find(i => i.name === name);
+        if(existing){
+            existing.qty++;
+        } else {
+            cart.push({name, price, qty: 1});
+        }
+        renderCart();
+        updateCartCount();
+        openCart();
+    }
+
+    // Attach to ALL Order buttons
+    document.querySelectorAll('.btn-order').forEach(btn=>{
+        btn.addEventListener('click', function(e){
+            e.preventDefault();
+
+            const name =
+                this.closest('.card-content')?.querySelector('h4')?.textContent ||
+                this.closest('.special')?.querySelector('h3')?.textContent ||
+                'Item';
+
+            // Temporary demo price
+            const price = 50;
+
+            addToCart(name, price);
+        });
+    });
+
+    checkoutBtn.addEventListener('click', function(){
+        if(cart.length === 0){
+            alert("Your cart is empty!");
+            return;
+        }
+
+        let message = "Hi, I'd like to order:%0A";
+        let total = 0;
+
+        cart.forEach((item)=>{
+            const line = `${item.qty}x ${item.name} = R${item.qty * item.price}`;
+            total += item.qty * item.price;
+            message += line + "%0A";
+        });
+
+        message += "%0ATotal: R" + total;
+
+        const url = `https://wa.me/${phone}?text=${message}`;
+        window.open(url, '_blank');
+    });
+
+})();
+</script>
+<script>
+(function(){
+    const searchInput = document.getElementById('menuSearch');
+    if (!searchInput) return;
+
+    searchInput.addEventListener('input', function(){
+        const searchTerm = this.value.toLowerCase();
+
+        // Search in menu cards
+        const menuItems = document.querySelectorAll('.card, .special');
+
+        menuItems.forEach(item => {
+            const text = item.innerText.toLowerCase();
+
+            if (text.includes(searchTerm)) {
+                item.style.display = '';
+            } else {
+                item.style.display = 'none';
+            }
+        });
+    });
+})();
+</script>
+<script>
+(function(){
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const items = document.querySelectorAll('.card, .special');
+
+    filterButtons.forEach(btn => {
+        btn.addEventListener('click', function(){
+            // Remove active class
+            filterButtons.forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+
+            const category = this.dataset.category;
+
+            items.forEach(item => {
+                const itemCategory = item.dataset.category;
+
+                if (category === 'all' || itemCategory === category) {
+                    item.style.display = '';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    });
+})();
+</script>
+
+</body>
+</html>
